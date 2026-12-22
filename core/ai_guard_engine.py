@@ -1,13 +1,19 @@
 import re
 import uuid
 import datetime
-import subprocess  # Separado correctamente
+import logging
 from config.regex_rules import DLP_RULES
+
+# Configure basic logging (native Python, no external command execution)
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 class NexusAIGuard:
     """
     Nexus AI-Guard: Motor de prevención de fuga de datos (DLP).
     Implementa tokenización reversible y desinfección profunda para LLMs.
+    
+    DEMO LOCAL: No exponer el dashboard a internet sin autenticación.
     """
     def __init__(self):
         # Cargamos las reglas robustas desde la configuración centralizada
@@ -15,21 +21,13 @@ class NexusAIGuard:
         # Diccionario privado para la reversibilidad (Vault)
         self._vault = {} 
 
-    def log_to_windows_event(self, session_id, items_count):
+    def log_security_event(self, session_id, items_count):
         """
-        Escribe una alerta de seguridad en el Visor de Eventos de Windows.
+        Registra una alerta de seguridad usando logging nativo de Python.
+        Evita ejecución de comandos externos y concatenación insegura.
         """
-        # Corregida la indentación y el uso de f-strings
         message = f"ALERTA NEXUS C2: Intento de fuga detectado en Sesion {session_id}. Elementos bloqueados: {items_count}."
-        
-        # Comando de PowerShell: Write-EventLog
-        ps_command = f'Write-EventLog -LogName Application -Source ".NET Runtime" -EntryType Warning -EventId 999 -Message "{message}"'
-        
-        try:
-            # Ejecución segura mediante subprocess
-            subprocess.run(["powershell", "-Command", ps_command], capture_output=True)
-        except Exception:
-            pass #
+        logger.warning(message)
 
     def sanitize_prompt(self, raw_prompt):
         """
@@ -65,9 +63,9 @@ class NexusAIGuard:
                 
                 safe_prompt = safe_prompt.replace(original_value, token)
 
-        # --- INTEGRACIÓN: Si hay bloqueos, disparamos el evento de Windows ---
+        # --- INTEGRACIÓN: Si hay bloqueos, registramos el evento de forma segura ---
         if len(self._vault) > 0:
-            self.log_to_windows_event(session_id, len(self._vault))
+            self.log_security_event(session_id, len(self._vault))
 
         return {
             "safe_payload": safe_prompt,
