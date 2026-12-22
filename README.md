@@ -8,6 +8,8 @@
 
 Nexus ShadowGuard es una solución de ciberseguridad diseñada para resolver el problema de **Shadow AI**. Actúa como un middleware inteligente que permite a las organizaciones utilizar Large Language Models (LLMs) de forma segura, sin comprometer datos sensibles.
 
+> **DEMO LOCAL**: No exponer el dashboard a internet sin autenticación.
+
 ---
 
 ## 🎯 ¿Qué hace?
@@ -31,7 +33,6 @@ Nexus ShadowGuard funciona como una capa de protección entre los usuarios y los
 - **Python 3.12+**
 - Streamlit
 - FPDF
-- PowerShell Integration
 
 ---
 
@@ -46,8 +47,8 @@ Nexus ShadowGuard funciona como una capa de protección entre los usuarios y los
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/forkaizen2023-sys/nexus-shadowguard.git
-cd nexus-shadowguard
+git clone https://github.com/forkaizen2023-sys/Nexus-ShadowGuard.git
+cd Nexus-ShadowGuard
 
 # Crear entorno virtual
 python -m venv venv
@@ -61,24 +62,39 @@ source venv/bin/activate
 
 # Instalar dependencias
 pip install -r requirements.txt
+```
 
-🚀 Uso
-Iniciar el Dashboard
-Bashstreamlit run main_dashboard.py
+## 🚀 Uso
+
+### Iniciar el Dashboard
+
+```bash
+streamlit run main_dashboard.py
+```
+
 Accede a la interfaz en: http://localhost:8501
-Ejecutar auditoría de seguridad
-Bashpython nexus_security_audit.py --target https://tu-dominio.com
 
-⚠️ Aviso Legal
+### Ejecutar auditoría de seguridad
+
+```bash
+python nexus_security_audit.py --target https://tu-dominio.com
+```
+
+## ⚠️ Aviso Legal
+
 Nexus ShadowGuard está diseñado exclusivamente para uso autorizado en auditorías de seguridad, pruebas éticas y entornos corporativos con permiso explícito.
+
 El uso de esta herramienta contra sistemas o datos sin autorización está prohibido y puede ser ilegal.
 
-📜 Licencia
+## 📜 Licencia
+
 Este proyecto está licenciado bajo la MIT License.
+
 Consulta el archivo LICENSE para más detalles.
 
-👤 Autor
-David Jaimes
-Senior Cybersecurity Engineer | DevSecOps & AI Security
-Nexus Digital
+## 👤 Autor
+
+David Jaimes  
+Senior Cybersecurity Engineer | DevSecOps & AI Security  
+Nexus Digital  
 🌐 nexusdigital.pro
